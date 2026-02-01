@@ -1,9 +1,4 @@
-# Welcome to your Expo app 👋
-
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
-
-## Get started
-
+## Iniciar -->
 1. Install dependencies
 
    ```bash
@@ -16,35 +11,163 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+# APP EDU – CÓMO LEO Y COMPRENDO
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Aplicación educativa móvil desarrollada con Expo y React Native.  
+Su objetivo es acompañar el seguimiento de la lectura en voz alta y la comprensión lectora
+de estudiantes de nivel primario, permitiendo registrar evidencias (audio e imágenes)
+y realizar evaluaciones pedagógicas por parte del docente.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 1. Descripción general
 
-When you're ready, run:
+APP EDU es una aplicación *offline-first* pensada para contextos escolares reales,
+incluyendo escuelas rurales o con conectividad limitada.
 
-```bash
-npm run reset-project
+La app permite:
+
+- Gestión de estudiantes por grado  
+- Registro de entregas del estudiante:  
+  - Audio (fluidez lectora)  
+  - Imagen / foto (comprensión lectora)  
+- Visualización de evidencias por parte del docente  
+- Evaluación de fluidez lectora (entonación, pausa, intensidad, velocidad, precisión)  
+- Evaluación de comprensión lectora (Verdadero / Falso)  
+- Persistencia local de datos mediante SQLite  
+
+---
+
+## 2. Arquitectura general
+
+Arquitectura basada en capas simples y desacopladas:
+
+- **UI / Screens**  
+  Pantallas construidas con React Native y Expo Router.
+
+- **Routing**  
+  Navegación declarativa mediante Expo Router.
+
+- **Repositorios (Data Access Layer)**  
+  Abstracción del acceso a datos mediante repositorios:  
+  - studentsRepo  
+  - submissionsRepo  
+
+- **Persistencia**  
+  Base de datos local SQLite (expo-sqlite).  
+  Permite funcionamiento sin conexión a internet.
+
+- **Multimedia**  
+  - Audio: expo-av  
+  - Imágenes: Image + URI local  
+
+Esta arquitectura facilita:
+
+- Escalabilidad  
+- Mantenimiento  
+- Separación clara de responsabilidades  
+
+---
+
+## 3. Estructura del proyecto (resumen)
+
+```
+/app
+ ├─ docente/
+ │   ├─ panel/
+ │   │   ├─ grados/
+ │   │   │   └─ estudiantes/
+ │   │   │       └─ [alumno]/index.tsx
+ │   │   └─ textos/
+ ├─ estudiante/
+ ├─ index.tsx
+
+/db
+ ├─ storage.ts
+ ├─ studentsRepo.ts
+ ├─ submissionsRepo.ts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 4. Funcionalidad principal
 
-To learn more about developing your project with Expo, look at the following resources:
+### Flujo docente
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Ingreso al Panel Docente  
+2. Selección de grado  
+3. Visualización de estudiantes  
+   - Indicador visual si el estudiante tiene entregas  
+4. Acceso a la ficha del estudiante  
+5. Visualización de:  
+   - Foto de comprensión lectora  
+   - Audio de fluidez lectora  
+6. Carga de evaluación pedagógica  
+7. Guardado local de datos  
 
-## Join the community
+### Flujo estudiante (simplificado)
 
-Join our community of developers creating universal apps.
+- Ingreso con usuario y clave  
+- Realización de actividades  
+- Envío de audio y foto como evidencias  
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## 5. Consideraciones importantes de uso
+
+- La aplicación **no implementa autenticación formal de docentes**.  
+  El acceso al panel docente se asume controlado por el contexto institucional.
+
+- Los datos de la institución (escuela, localidad, provincia)
+  actualmente se muestran en blanco.  
+  Están previstos para ser gestionados mediante variables de entorno
+  o configuración futura.
+
+- Todos los datos se almacenan localmente en el dispositivo.  
+  No hay sincronización con servidores externos por el momento.
+
+- El diseño prioriza la claridad pedagógica por sobre la complejidad técnica.
+
+---
+
+## 6. Decisiones pedagógicas
+
+- Se evita el uso de términos negativos en las evaluaciones.  
+- Las escalas de evaluación reflejan procesos de aprendizaje.  
+- Se prioriza el seguimiento individual y formativo.  
+- El docente accede a evidencias reales del proceso lector.  
+
+---
+
+## 7. Tecnologías utilizadas
+
+- Expo  
+- React Native  
+- TypeScript  
+- Expo Router  
+- Expo SQLite  
+- Expo AV  
+- React Native Picker  
+
+---
+
+## 8. Estado del proyecto
+
+Proyecto en desarrollo activo.  
+Actualmente funcional en entorno local y dispositivos móviles.
+
+Próximas mejoras posibles:
+
+- Autenticación docente  
+- Sincronización en la nube  
+- Exportación de reportes  
+- Configuración institucional dinámica  
+
+---
+
+## 9. Autoría
+
+Proyecto desarrollado con fines educativos y pedagógicos,
+integrando formación docente, gestión educativa y desarrollo de software.
+
+Una app pensada desde la escuela real, para la escuela posible.
