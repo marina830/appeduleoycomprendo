@@ -17,8 +17,6 @@ import { Audio } from "expo-av";
 
 import { studentsRepo, activitiesRepo, submissionsRepo } from "@/db/storage";
 
-type Capacity = "fluidez" | "comprension";
-
 export default function EstudiantePanelScreen() {
   const router = useRouter();
   const { alumno } = useLocalSearchParams<{ alumno: string }>();
